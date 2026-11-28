@@ -6,9 +6,11 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Typeface
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.StrikethroughSpan
+import android.text.style.StyleSpan
 import android.widget.RemoteViews
 
 class DietWidgetProvider : AppWidgetProvider() {
@@ -69,10 +71,7 @@ class DietWidgetProvider : AppWidgetProvider() {
             val day = state.currentDay
             val meals = DietPlan.days[day - 1]
 
-            views.setTextViewText(
-                R.id.widget_day,
-                if (state.finished) "Hotovo ✓" else "Den $day/${DietPlan.dayCount}"
-            )
+            views.setTextViewText(R.id.widget_day, dayLabel(day, state.finished))
 
             for (i in 0 until DietWidgetState.MEALS_PER_DAY) {
                 val meal = meals[i]
@@ -107,6 +106,19 @@ class DietWidgetProvider : AppWidgetProvider() {
         }
 
         private const val COLOR_WHITE = 0xFFFFFFFF.toInt()
+
+        private fun dayLabel(day: Int, finished: Boolean): CharSequence {
+            if (finished) return "Hotovo ✓"
+            val dayText = day.toString()
+            return SpannableString("$dayText/${DietPlan.dayCount}").apply {
+                setSpan(
+                    StyleSpan(Typeface.BOLD),
+                    0,
+                    dayText.length,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+        }
 
         private fun strike(text: String, strike: Boolean): CharSequence {
             if (!strike) return text

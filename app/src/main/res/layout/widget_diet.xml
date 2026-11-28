@@ -14,8 +14,7 @@
         android:layout_marginBottom="6dp"
         android:gravity="end"
         android:textColor="#FFFFFF"
-        android:textSize="14sp"
-        android:textStyle="bold" />
+        android:textSize="14sp" />
 
     <LinearLayout
         android:id="@+id/meal_row_0"
